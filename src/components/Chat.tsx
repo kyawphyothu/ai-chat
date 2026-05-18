@@ -4,7 +4,11 @@ import { useVoltAgentChat } from '../hooks/useVoltAgentChat'
 import { ChatMessage } from './ChatMessage'
 import './Chat.css'
 
-export function Chat() {
+type ChatProps = {
+  onBack: () => void
+}
+
+export function Chat({ onBack }: ChatProps) {
   const { messages, sendMessage, stop, status, error, clearError } =
     useVoltAgentChat()
   const [input, setInput] = useState('')
@@ -29,6 +33,9 @@ export function Chat() {
     <div className="chat">
       <header className="chat-header">
         <div>
+          <button type="button" className="chat-back" onClick={onBack}>
+            ← Home
+          </button>
           <h1>AI Chat</h1>
           <p className="chat-subtitle">
             Powered by VoltAgent · <code>{AGENT_ID}</code>

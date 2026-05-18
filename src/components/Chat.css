@@ -16,6 +16,22 @@
   border-bottom: 1px solid var(--border);
 }
 
+.chat-back {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chat-back:hover {
+  color: var(--accent);
+}
+
 .chat-header h1 {
   margin: 0 0 4px;
   font-size: 1.5rem;
